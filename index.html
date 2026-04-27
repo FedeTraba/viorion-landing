@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orion — Vitrinas Inteligentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ─── EARTH CANVAS (fondo de video sincronizado con scroll) ────────── -->
+  <canvas id="earth-canvas" aria-hidden="true"></canvas>
+
+  <!-- ─── STARFIELD CANVAS (estrellas, encima de la tierra) ────────────── -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- ─── NAV ─────────────────────────────────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <span class="logo-orb"></span>
+        <span class="logo-text">ORION</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a href="#contacto" class="btn btn--nav">Empezar ahora</a>
+      <button class="nav__burger" id="burger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="#servicios"     class="nav__mobile-link">Servicios</a>
+      <a href="#como-funciona" class="nav__mobile-link">Cómo funciona</a>
+      <a href="#nosotros"      class="nav__mobile-link">Nosotros</a>
+      <a href="#contacto"      class="nav__mobile-link">Contacto</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+  <section class="hero hero--centered" id="hero">
+    <div class="hero__content">
+      <div class="hero__badge">
+        <span class="badge__dot"></span>
+        Sistema de vitrinas inteligentes
+      </div>
+      <h1 class="hero__title">
+        Tu local vende más.<br />
+        <span class="gradient-text">Nosotros nos encargamos.</span>
+      </h1>
+      <p class="hero__sub">
+        Instalamos vitrinas en tu comercio, las cargamos con productos y mantenemos el stock siempre activo. Vos solo cobrás tu comisión.
+      </p>
+      <div class="hero__cta">
+        <a href="#contacto" class="btn btn--primary">Quiero una vitrina</a>
+        <a href="#servicios" class="btn btn--ghost">Ver servicios</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat">
+          <span class="stat__num" data-target="20">0</span><span class="stat__num">+</span>
+          <span class="stat__label">Vitrinas activas</span>
+        </div>
+        <div class="stat__divider"></div>
+        <div class="stat">
+          <span class="stat__num" data-target="180">0</span><span class="stat__num">+</span>
+          <span class="stat__label">Productos tecnológicos</span>
+        </div>
+        <div class="stat__divider"></div>
+        <div class="stat">
+          <span class="stat__num" data-target="10">0</span><span class="stat__num">+ años</span>
+          <span class="stat__label">en el negocio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── VITRINA SCROLL ZONE ─────────────────────────────────────────── -->
+  <!-- Sección tall: el scroll controla video.currentTime frame a frame.
+       Un sticky wrapper mantiene el canvas fijo mientras el contenido
+       se "construye". Textos con glassmorphism sobre el video de estudio. -->
+  <section id="vitrina-scroll-zone" class="vitrina-scroll-zone">
+    <div class="vitrina-sticky-wrap">
+
+      <!-- canvas donde se renderizan los frames del video -->
+      <canvas id="vitrina-canvas"></canvas>
+
+      <!-- overlay: vela el fondo para fundir con la página oscura -->
+      <div class="vitrina-vignette"></div>
+
+      <!-- FASE 1 (0 % – 28 %) · intro de la vitrina -->
+      <div class="vt-phase" data-from="0" data-to="0.28">
+        <div class="vt-glass vt-glass--left">
+          <span class="vt-eyebrow">La Vitrina Orion</span>
+          <h2 class="vt-heading">Diseñada<br/>para vender.</h2>
+          <p class="vt-body">Marco de aluminio anodizado grado industrial.<br/>Vidrio templado 5 mm certificado.</p>
+        </div>
+      </div>
+
+      <!-- FASE 2 (30 % – 62 %) · interior + iluminación -->
+      <div class="vt-phase" data-from="0.30" data-to="0.62">
+        <div class="vt-glass vt-glass--right">
+          <span class="vt-eyebrow">Iluminación LED</span>
+          <h2 class="vt-heading">Cada producto<br/>en su mejor luz.</h2>
+          <p class="vt-body">Tira LED interna de alta luminosidad.<br/>Estantes regulables — hasta 3 niveles.</p>
+        </div>
+      </div>
+
+      <!-- FASE 3 (65 % – 100 %) · CTA final -->
+      <div class="vt-phase" data-from="0.65" data-to="1.0">
+        <div class="vt-glass vt-glass--center">
+          <span class="vt-eyebrow">Lista desde el día uno</span>
+          <h2 class="vt-heading">La instalamos.<br/>La cargamos.<br/>Vos cobrás.</h2>
+          <a href="#contacto" class="btn btn--vitrina">Quiero una vitrina</a>
+        </div>
+      </div>
+
+      <!-- indicador de scroll -->
+      <div class="vt-scroll-hint" id="vtScrollHint">
+        <span class="vt-scroll-hint__bar"></span>
+        <span class="vt-scroll-hint__label">scroll para ver</span>
+      </div>
+
+      <!-- barra de progreso inferior -->
+      <div class="vt-progress-track">
+        <div class="vt-progress-fill" id="vtProgressFill"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── SOCIAL PROOF ─────────────────────────────────────────────────── -->
+  <section class="social-proof">
+    <p class="social-proof__label">Presente en locales de todo el país</p>
+    <div class="marquee">
+      <div class="marquee__track">
+        <span>Farmacias</span><span class="sep">·</span>
+        <span>Kioscos</span><span class="sep">·</span>
+        <span>Ferreterías</span><span class="sep">·</span>
+        <span>Perfumerías</span><span class="sep">·</span>
+        <span>Supermercados</span><span class="sep">·</span>
+        <span>Veterinarias</span><span class="sep">·</span>
+        <span>Papelerías</span><span class="sep">·</span>
+        <span>Bazares</span><span class="sep">·</span>
+        <span>Farmacias</span><span class="sep">·</span>
+        <span>Kioscos</span><span class="sep">·</span>
+        <span>Ferreterías</span><span class="sep">·</span>
+        <span>Perfumerías</span><span class="sep">·</span>
+        <span>Supermercados</span><span class="sep">·</span>
+        <span>Veterinarias</span><span class="sep">·</span>
+        <span>Papelerías</span><span class="sep">·</span>
+        <span>Bazares</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICIOS ─────────────────────────────────────────────────────── -->
+  <section class="section" id="servicios">
+    <div class="container">
+      <div class="section__head">
+        <span class="tag">Servicios</span>
+        <h2 class="section__title">Todo lo que necesitás,<br /><span class="gradient-text">sin preocuparte por nada</span></h2>
+        <p class="section__sub">Nos ocupamos del ciclo completo: desde instalar la vitrina hasta reponer el último artículo.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card service-card--featured">
+          <div class="sc__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3 class="sc__title">Instalación de vitrinas</h3>
+          <p class="sc__desc">Seleccionamos el modelo ideal para tu espacio, lo instalamos sin costo y lo dejamos listo para vender desde el día uno.</p>
+          <ul class="sc__list">
+            <li>Sin inversión inicial</li>
+            <li>Instalación y montaje incluido</li>
+            <li>Diseño adaptable a tu local</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="sc__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3 class="sc__title">Carga y reposición de stock</h3>
+          <p class="sc__desc">Nuestros operadores visitan tu local de forma periódica para reponer los artículos y mantener la vitrina siempre llena.</p>
+        </div>
+        <div class="service-card">
+          <div class="sc__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <h3 class="sc__title">Control de inventario en tiempo real</h3>
+          <p class="sc__desc">Seguimiento digital de cada artículo. Sabemos qué se vende, cuándo reponer y qué productos rotan mejor en tu zona.</p>
+        </div>
+        <div class="service-card">
+          <div class="sc__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3 class="sc__title">Gestión de comisiones</h3>
+          <p class="sc__desc">Calculamos y liquidamos tu comisión automáticamente al cierre de cada período. Transparencia total en cada movimiento.</p>
+        </div>
+        <div class="service-card">
+          <div class="sc__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="sc__title">Soporte y mantenimiento</h3>
+          <p class="sc__desc">Ante cualquier inconveniente con la vitrina o el stock, nuestro equipo responde rápido para que nunca pierdas una venta.</p>
+        </div>
+        <div class="service-card service-card--cta">
+          <p class="sc__cta-text">¿Querés sumar una vitrina a tu local?</p>
+          <a href="#contacto" class="btn btn--primary">Contactanos hoy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CÓMO FUNCIONA ─────────────────────────────────────────────────── -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="section__head">
+        <span class="tag">Proceso</span>
+        <h2 class="section__title">Simple, rápido y sin riesgos</h2>
+        <p class="section__sub">Empezar con Orion es tan fácil como cuatro pasos.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">01</div>
+          <div class="step__body">
+            <h3 class="step__title">Nos contactás</h3>
+            <p class="step__desc">Completás el formulario o nos escribís por WhatsApp. Te respondemos en menos de 24 horas.</p>
+          </div>
+        </div>
+        <div class="step__arrow" aria-hidden="true">→</div>
+        <div class="step">
+          <div class="step__num">02</div>
+          <div class="step__body">
+            <h3 class="step__title">Evaluamos tu local</h3>
+            <p class="step__desc">Un operador visita el local para determinar la mejor ubicación y el mix de productos ideal.</p>
+          </div>
+        </div>
+        <div class="step__arrow" aria-hidden="true">→</div>
+        <div class="step">
+          <div class="step__num">03</div>
+          <div class="step__body">
+            <h3 class="step__title">Instalamos y cargamos</h3>
+            <p class="step__desc">Montamos la vitrina, cargamos el stock y registramos todo en nuestro sistema digital.</p>
+          </div>
+        </div>
+        <div class="step__arrow" aria-hidden="true">→</div>
+        <div class="step">
+          <div class="step__num">04</div>
+          <div class="step__body">
+            <h3 class="step__title">Vos vendés, nosotros reponemos</h3>
+            <p class="step__desc">Tu local genera ingresos adicionales. Nosotros gestionamos el stock y la logística de forma continua.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BENEFICIOS ─────────────────────────────────────────────────────── -->
+  <section class="section section--dark" id="beneficios">
+    <div class="container">
+      <div class="two-col">
+        <div class="two-col__text">
+          <span class="tag tag--light">Beneficios</span>
+          <h2 class="section__title">Más ventas sin más<br /><span class="gradient-text">trabajo para vos</span></h2>
+          <p class="section__sub">La vitrina trabaja sola. Vos solo cobrás la comisión al final del período.</p>
+          <div class="benefit-list">
+            <div class="benefit">
+              <div class="benefit__icon">✦</div>
+              <div>
+                <h4>Sin inversión de capital</h4>
+                <p>La vitrina, los productos y la logística corren por nuestra cuenta.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="benefit__icon">✦</div>
+              <div>
+                <h4>Stock siempre disponible</h4>
+                <p>Nunca más un hueco en la vitrina. Reponemos antes de que se agote.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="benefit__icon">✦</div>
+              <div>
+                <h4>Comisión garantizada</h4>
+                <p>Porcentaje fijo y transparente sobre cada venta realizada en tu local.</p>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="benefit__icon">✦</div>
+              <div>
+                <h4>Cero burocracia</h4>
+                <p>Nosotros manejamos el inventario, los movimientos y los reportes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="two-col__visual">
+          <div class="dash-mock">
+            <div class="dash-mock__bar">
+              <div class="dm-dot dm-dot--r"></div>
+              <div class="dm-dot dm-dot--y"></div>
+              <div class="dm-dot dm-dot--g"></div>
+              <span>Orion Dashboard</span>
+            </div>
+            <div class="dash-mock__body">
+              <div class="dm-kpi-row">
+                <div class="dm-kpi">
+                  <span class="dm-kpi__val">$47.200</span>
+                  <span class="dm-kpi__label">Ventas hoy</span>
+                  <span class="dm-kpi__trend up">↑ 12%</span>
+                </div>
+                <div class="dm-kpi">
+                  <span class="dm-kpi__val">94%</span>
+                  <span class="dm-kpi__label">Stock lleno</span>
+                  <span class="dm-kpi__trend up">↑ 3%</span>
+                </div>
+              </div>
+              <div class="dm-chart">
+                <div class="dm-chart__bar" style="height:40%"><span>L</span></div>
+                <div class="dm-chart__bar" style="height:65%"><span>M</span></div>
+                <div class="dm-chart__bar" style="height:50%"><span>X</span></div>
+                <div class="dm-chart__bar" style="height:85%"><span>J</span></div>
+                <div class="dm-chart__bar" style="height:70%"><span>V</span></div>
+                <div class="dm-chart__bar dm-chart__bar--active" style="height:90%"><span>S</span></div>
+                <div class="dm-chart__bar" style="height:60%"><span>D</span></div>
+              </div>
+              <div class="dm-row">
+                <span class="dm-label">Última recarga</span>
+                <span class="dm-val">Hace 2 días</span>
+              </div>
+              <div class="dm-row">
+                <span class="dm-label">Próxima visita</span>
+                <span class="dm-val dm-val--accent">Mañana</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── QUIENES SOMOS ─────────────────────────────────────────────────── -->
+  <section class="section" id="nosotros">
+    <div class="container">
+      <div class="section__head">
+        <span class="tag">Quiénes somos</span>
+        <h2 class="section__title">Nacimos para poner<br /><span class="gradient-text">tu local en órbita</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><strong>Orion</strong> es una empresa argentina especializada en el despliegue y gestión de vitrinas en puntos de venta. Creemos que cada comercio tiene el potencial de vender más sin necesitar más espacio ni más personal.</p>
+          <p>Desarrollamos nuestra propia plataforma de gestión para que nuestros operadores controlen el stock en tiempo real, optimicen las rutas de reposición y mantengan cada vitrina en su nivel óptimo.</p>
+          <p>Nuestro equipo combina experiencia en logística, ventas y tecnología para ofrecer un servicio que simplemente funciona — sin excusas, sin huecos y sin sorpresas.</p>
+        </div>
+        <div class="values-grid">
+          <div class="value-card">
+            <span class="value-card__icon">◈</span>
+            <h4>Confianza</h4>
+            <p>Cada movimiento queda registrado y auditable. Tu negocio, tu dinero, tu tranquilidad.</p>
+          </div>
+          <div class="value-card">
+            <span class="value-card__icon">◈</span>
+            <h4>Eficiencia</h4>
+            <p>Rutas optimizadas, cargas precisas y cero desperdicio. Operamos con tecnología propia.</p>
+          </div>
+          <div class="value-card">
+            <span class="value-card__icon">◈</span>
+            <h4>Crecimiento</h4>
+            <p>Expandimos juntos. Mientras tu local crece, sumamos más vitrinas y más productos.</p>
+          </div>
+          <div class="value-card">
+            <span class="value-card__icon">◈</span>
+            <h4>Presencia local</h4>
+            <p>Somos argentinos, operamos en Argentina y entendemos cómo funciona el mercado local.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACTO ──────────────────────────────────────────────────────── -->
+  <section class="section section--dark" id="contacto">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <span class="tag tag--light">Contacto</span>
+          <h2 class="section__title">Hablemos hoy</h2>
+          <p class="section__sub">¿Querés sumar una vitrina a tu local o tenés alguna pregunta? Te respondemos rápido.</p>
+          <div class="contact-channels">
+            <a href="https://wa.me/5491100000000" target="_blank" rel="noopener" class="channel-card">
+              <div class="channel-card__icon channel-card__icon--wa">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.563 4.14 1.547 5.877L0 24l6.296-1.525A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.93 0-3.73-.52-5.274-1.428l-.378-.224-3.737.905.944-3.639-.246-.39A9.793 9.793 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+              </div>
+              <div>
+                <strong>WhatsApp</strong>
+                <span>Respondemos en minutos</span>
+              </div>
+            </a>
+            <a href="mailto:contacto@orion.com.ar" class="channel-card">
+              <div class="channel-card__icon channel-card__icon--mail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>Email</strong>
+                <span>contacto@orion.com.ar</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="11 1234-5678" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="local">Tipo de local</label>
+            <select id="local" name="local">
+              <option value="">Seleccioná tu rubro</option>
+              <option>Farmacia</option>
+              <option>Kiosco / Almacén</option>
+              <option>Ferretería</option>
+              <option>Perfumería</option>
+              <option>Supermercado</option>
+              <option>Veterinaria</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje (opcional)</label>
+            <textarea id="mensaje" name="mensaje" rows="3" placeholder="Contanos sobre tu local..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">
+            <span class="btn__text">Enviar consulta</span>
+            <span class="btn__icon">→</span>
+          </button>
+          <div class="form-success" id="formSuccess">
+            ✓ ¡Mensaje enviado! Te contactamos pronto.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="#" class="nav__logo">
+            <span class="logo-orb"></span>
+            <span class="logo-text">ORION</span>
+          </a>
+          <p>Vitrinas inteligentes para comercios que quieren crecer.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Navegación</h4>
+          <a href="#servicios">Servicios</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div class="footer__links">
+          <h4>Contacto</h4>
+          <a href="mailto:contacto@orion.com.ar">contacto@orion.com.ar</a>
+          <a href="https://wa.me/5491100000000" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 Orion. Todos los derechos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
